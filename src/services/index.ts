@@ -1,11 +1,8 @@
-import { Discord } from "./discord";
-import { GHFetch } from "./gh-fetch";
+import { Discord } from "./discord"
+import { GHFetch } from "./gh-fetch"
 
-export * from "./service";
+export * from "./service"
 
-const Services = [
-  GHFetch,
-  Discord
-];
+const Services = [GHFetch, Discord]
 
-export { Services };
+export { Services }

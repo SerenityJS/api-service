@@ -1,7 +1,7 @@
-import type { RepositoryUser } from "./repository-user";
+import type { RepositoryUser } from "./repository-user"
 
 interface RepositoryContributor extends RepositoryUser {
-  contributions: number;
+    contributions: number
 }
 
-export type { RepositoryContributor };
+export type { RepositoryContributor }

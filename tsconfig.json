@@ -1,35 +1,29 @@
 {
-  "compileOnSave": true,
-  "compilerOptions": {
-    // Environment and module settings.
-    "lib": ["ESNext"],
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleDetection": "force",
-    "moduleResolution": "Bundler",
+    "compileOnSave": true,
+    "compilerOptions": {
+        // Environment and module settings.
+        "lib": ["ESNext"],
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleDetection": "force",
+        "moduleResolution": "Bundler",
 
-    // Language and structural settings.
-    "allowJs": false,
-    "checkJs": false,
-    "strict": true,
-    // This applies to distribution builds.
-    "removeComments": true,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noUnusedLocals": true,
-    "noImplicitAny": true,
-    "rootDir": "./src",
-    // This only applies to building the project.
-    "outDir": "./dist"
-  },
-  "include": [
-    "src",
-  ],
-  "exclude": [
-    "node_modules/",
-    "dist/",
-    "build/",
-  ]
+        // Language and structural settings.
+        "allowJs": false,
+        "checkJs": false,
+        "strict": true,
+        // This applies to distribution builds.
+        "removeComments": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noUnusedLocals": true,
+        "noImplicitAny": true,
+        "rootDir": "./src",
+        // This only applies to building the project.
+        "outDir": "./dist"
+    },
+    "include": ["src"],
+    "exclude": ["node_modules/", "dist/", "build/"]
 }

@@ -1,9 +1,6 @@
-import { GetPluginRoute } from "./plugin";
-import { GetPluginsRoute } from "./plugins";
+import { GetPluginRoute } from "./plugin"
+import { GetPluginsRoute } from "./plugins"
 
-const Routes = [
-  GetPluginRoute,
-  GetPluginsRoute
-]
+const Routes = [GetPluginRoute, GetPluginsRoute]
 
-export { Routes };
+export { Routes }

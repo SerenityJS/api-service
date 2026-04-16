@@ -27,6 +27,7 @@ export default defineConfig([
         },
         rules: {
             "no-undef": "off",
+            "no-empty": "off",
             "@typescript-eslint/no-unused-vars": [
                 "error",
                 {
@@ -44,6 +45,7 @@ export default defineConfig([
         },
     },
     {
+        ignores: ["tsconfig.json"],
         files: ["**/*.json"],
         plugins: { json: json as never },
         language: "json/json",
