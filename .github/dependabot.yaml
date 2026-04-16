@@ -1,0 +1,34 @@
+---
+version: 2
+updates:
+    - package-ecosystem: "bun"
+      directory: "/"
+      target-branch: "development"
+      schedule:
+          # Libraries do not have to be updated as often as the code itself.
+          timezone: "Europe/Warsaw"
+          interval: "semiannually"
+      commit-message:
+          prefix: "chore(deps->root):"
+      # It disables all labels except the dedicated "dependencies" label.
+      labels: ["🔄 dependencies"]
+
+    - package-ecosystem: "github-actions"
+      directory: "./github/workflows"
+      target-branch: "development"
+      schedule:
+          timezone: "Europe/Warsaw"
+          interval: "semiannually"
+      commit-message:
+          prefix: "chore(actions->github):"
+      labels: ["🔄 dependencies"]
+
+    - package-ecosystem: "docker"
+      directory: "/"
+      target-branch: "development"
+      schedule:
+          timezone: "Europe/Warsaw"
+          interval: "semiannually"
+      commit-message:
+          prefix: "chore(backend->docker):"
+      labels: ["🔄 dependencies"]
