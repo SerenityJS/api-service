@@ -1,0 +1,13 @@
+#!/bin/bash
+# This script validates commits' message to make sure that they're 
+# correct with Conventional Commits standard.
+
+message="$(sed -n '1p' "$1")"
+
+if printf "%s" "$message" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?!?: .+'; then
+    exit 0
+fi
+
+echo "Invalid commit message format."
+echo "Use Conventional Commits, for example: feat(pages): improved login page's design"
+exit 1
