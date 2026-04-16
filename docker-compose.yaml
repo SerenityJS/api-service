@@ -1,0 +1,16 @@
+networks:
+    serenityjs-network:
+        driver: bridge
+
+services:
+    backend-app:
+        container_name: serenityjs-api-service
+        build:
+            dockerfile: Dockerfile
+            context: .
+        env_file:
+            - .env
+        networks:
+            - serenityjs-network
+        ports:
+            - "{APP_PORT:-4000}:{APP_PORT:-4000}"
