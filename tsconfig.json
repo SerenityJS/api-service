@@ -1,29 +1,35 @@
 {
+  "compileOnSave": true,
   "compilerOptions": {
-    // Environment setup & latest features
+    // Environment and module settings.
     "lib": ["ESNext"],
     "target": "ESNext",
-    "module": "Preserve",
+    "module": "ESNext",
     "moduleDetection": "force",
-    "jsx": "react-jsx",
-    "allowJs": true,
+    "moduleResolution": "Bundler",
 
-    // Bundler mode
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "noEmit": true,
-
-    // Best practices
+    // Language and structural settings.
+    "allowJs": false,
+    "checkJs": false,
     "strict": true,
+    // This applies to distribution builds.
+    "removeComments": true,
+    "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
-
-    // Some stricter flags (disabled by default)
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "noPropertyAccessFromIndexSignature": false
-  }
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noImplicitAny": true,
+    "rootDir": "./src",
+    // This only applies to building the project.
+    "outDir": "./dist"
+  },
+  "include": [
+    "src",
+  ],
+  "exclude": [
+    "node_modules/",
+    "dist/",
+    "build/",
+  ]
 }
