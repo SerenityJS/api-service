@@ -1,0 +1,23 @@
+# IDE files.
+/.idea/
+/.vscode/
+/.vscode-test/
+/.vs/
+/.cursor/
+
+# Dependency directories.
+/node_modules/
+/jspm_packages/
+/web_modules/
+# And NPM's cache directory.
+/npm-cache/
+/.npm/
+
+# Distribution files & directories.
+/dist/
+/build/
+/**/*.tsbuildinfo
+
+# Environment variables.
+/**/*.env*
+!/.env.example

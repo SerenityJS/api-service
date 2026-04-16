@@ -1,0 +1,26 @@
+{
+    "useTabs": false,
+    "tabWidth": 4,
+    "printWidth": 120,
+    "singleQuote": false,
+    "trailingComma": "all",
+    "arrowParens": "always",
+    "semi": false,
+    "bracketSpacing": true,
+    "endOfLine": "auto",
+    "overrides": [
+        {
+            "files": "**/*.{json,jsonc}",
+            "options": {
+                "printWidth": 80,
+                "trailingComma": "none"
+            }
+        },
+        {
+            "files": "**/*.{yaml,yml}",
+            "options": {
+                "printWidth": 80
+            }
+        }
+    ]
+}
