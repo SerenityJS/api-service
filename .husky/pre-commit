@@ -1,0 +1,4 @@
+#!/bin/bash
+# This file is being executed every single time before you commit via git.
+
+bunx lint-staged
