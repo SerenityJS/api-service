@@ -22,6 +22,22 @@ class EnvironmentVariables {
         return number
     }
 
+    /**
+     * @summary Get the URL of the database.
+     * @description Get the URL of the database.
+     * @returns The URL of the database.
+     */
+    public static get DATABASE_URL(): string {
+        const value: string | undefined = process.env.DATABASE_URL
+        if (value === undefined) throw new Error("DATABASE_URL is not set.")
+        return value
+    }
+
+    /**
+     * @summary Get the enabled status of the cache engine.
+     * @description Get the enabled status of the cache engine.
+     * @returns The enabled status of the cache engine.
+     */
     public static get CACHE_ENGINE_ENABLED(): boolean {
         const value: string | undefined = process.env.CACHE_ENGINE_ENABLED
         if (value === undefined) throw new Error("CACHE_ENGINE_ENABLED is not set.")
@@ -35,6 +51,11 @@ class EnvironmentVariables {
         }
     }
 
+    /**
+     * @summary Get the URL of the cache engine.
+     * @description Get the URL of the cache engine.
+     * @returns The URL of the cache engine.
+     */
     public static get CACHE_ENGINE_URL(): string | undefined {
         if (!this.CACHE_ENGINE_ENABLED) return undefined
         const value: string | undefined = process.env.CACHE_ENGINE_URL
