@@ -38,7 +38,7 @@ class RedisClient {
      * @param defaultValue The default value to return if the key is not found.
      * @returns The value of the key.
      */
-    public static async getValue<T>(key: string, defaultValue: T): Promise<T> {
+    public static async getValue<T>(key: string, defaultValue: T | null = null): Promise<T | null> {
         if (!EnvironmentVariables.CACHE_ENGINE_ENABLED) return defaultValue
         const value: string | null = await this.instance.get(key)
         if (value === null) return defaultValue
