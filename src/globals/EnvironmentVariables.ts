@@ -21,6 +21,26 @@ class EnvironmentVariables {
         if (Number.isNaN(number)) throw new Error("APP_PORT is not a number.")
         return number
     }
+
+    public static get CACHE_ENGINE_ENABLED(): boolean {
+        const value: string | undefined = process.env.CACHE_ENGINE_ENABLED
+        if (value === undefined) throw new Error("CACHE_ENGINE_ENABLED is not set.")
+        switch (value.toLowerCase().trim()) {
+            case "true":
+                return true
+            case "false":
+                return false
+            default:
+                throw new Error("CACHE_ENGINE_ENABLED is not a boolean.")
+        }
+    }
+
+    public static get CACHE_ENGINE_URL(): string | undefined {
+        if (!this.CACHE_ENGINE_ENABLED) return undefined
+        const value: string | undefined = process.env.CACHE_ENGINE_URL
+        if (value === undefined) throw new Error("CACHE_ENGINE_URL is not set.")
+        return value
+    }
 }
 
 export { EnvironmentVariables }
