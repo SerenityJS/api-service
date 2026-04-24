@@ -1,3 +1,4 @@
+import { DiscordClient } from "./globals/clients/DiscordClient"
 import { ApplicationInstanceManager } from "./globals/managers/ApplicationInstanceManager"
 import { EnvironmentVariables } from "./globals/EnvironmentVariables"
 
@@ -26,6 +27,7 @@ class Main {
      * @description Initialize the application.
      */
     private static async init(): Promise<void> {
+        DiscordClient.connect()
         ApplicationInstanceManager.instance.listen(EnvironmentVariables.APP_PORT, () => {
             console.log(`Server is running on port ${EnvironmentVariables.APP_PORT}.`)
         })

@@ -23,6 +23,27 @@ class EnvironmentVariables {
     }
 
     /**
+     * @summary Get the token of the Discord bot.
+     * @description Get the token of the Discord bot.
+     * @returns The token of the Discord bot.
+     */
+    public static get DISCORD_TOKEN(): string {
+        const value: string | undefined = process.env.DISCORD_TOKEN
+        if (value === undefined) throw new Error("DISCORD_TOKEN is not set.")
+        return value
+    }
+
+    /**
+     * @summary Get the ID of the Discord plugin approval channel.
+     * @description Get the ID of the Discord plugin approval channel.
+     * @returns The ID of the Discord plugin approval channel.
+     */
+    public static get DISCORD_PLUGIN_APPROVAL_CHANNEL_ID(): string {
+        const value: string | undefined = process.env.DISCORD_PLUGIN_APPROVAL_CHANNEL_ID
+        return value ?? "1411567293552529462"
+    }
+
+    /**
      * @summary Get the URL of the database.
      * @description Get the URL of the database.
      * @returns The URL of the database.

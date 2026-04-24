@@ -65,7 +65,7 @@
         "@types/express": "^5.0.6",
         "axios": "^1.11.0",
         "cors": "^2.8.6",
-        "discord.js": "^14.22.1",
+        "discord.js": "^14.26.3",
         "drizzle-orm": "^0.45.2",
         "express": "^5.2.1"
     }
