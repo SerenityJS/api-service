@@ -20,10 +20,10 @@
         "noImplicitReturns": true,
         "noUnusedLocals": true,
         "noImplicitAny": true,
-        "rootDir": "old_src",
+        "rootDir": "./src",
         // This only applies to building the project.
         "outDir": "./dist"
     },
-    "include": ["old_src"],
+    "include": ["src"],
     "exclude": ["node_modules/", "dist/", "build/"]
 }
