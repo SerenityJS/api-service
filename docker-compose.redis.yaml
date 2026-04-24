@@ -1,0 +1,27 @@
+volumes:
+    serenityjs-redis-volume:
+
+services:
+    backend-app:
+        depends_on:
+            redis:
+                condition: service_healthy
+
+    redis:
+        container_name: serenityjs-redis
+        image: redis:8.6-alpine
+        restart: unless-stopped
+        env_file:
+            - .env
+        ports:
+            - "${CACHE_ENGINE_PORT:-6379}:6379"
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 10s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+        volumes:
+            - serenityjs-redis-volume:/data
+        networks:
+            - serenityjs-network
