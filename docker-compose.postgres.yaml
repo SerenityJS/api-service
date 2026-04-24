@@ -1,0 +1,37 @@
+volumes:
+    serenityjs-postgres-volume:
+
+services:
+    backend-app:
+        depends_on:
+            postgres:
+                condition: service_healthy
+
+    postgres:
+        container_name: serenityjs-postgres
+        image: postgres:18.1-alpine
+        restart: unless-stopped
+        env_file:
+            - .env
+        environment:
+            POSTGRES_USER: ${DATABASE_ENGINE_USER:-serenityjs}
+            POSTGRES_PASSWORD: ${DATABASE_ENGINE_PASSWORD:-serenityjs}
+            POSTGRES_DB: ${DATABASE_ENGINE_NAME:-serenityjs}
+        ports:
+            - "${DATABASE_ENGINE_PORT:-5432}:5432"
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "pg_isready",
+                    "-U",
+                    "${DATABASE_ENGINE_USER:-serenityjs}",
+                ]
+            interval: 10s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+        volumes:
+            - serenityjs-postgres-volume:/var/lib/postgresql/data
+        networks:
+            - serenityjs-network
