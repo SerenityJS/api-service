@@ -18,6 +18,9 @@
 /build/
 /**/*.tsbuildinfo
 
+# Migration files.
+/drizzle/
+
 # Environment variables.
 /**/*.env*
 !/.env.example
