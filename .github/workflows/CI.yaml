@@ -42,7 +42,7 @@ jobs:
               run: bunx tsc --noEmit
 
             - name: Check formatting of all files using Prettier.
-              run: bun run format:Check
+              run: bun run format:check
 
             - name: Run tests.
               run: bun run test
