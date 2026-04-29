@@ -45,7 +45,7 @@ jobs:
               run: bun run format:check
 
             - name: Run tests.
-              run: bun run test
+              run: bun test
 
             - name: Build a production-ready application.
               run: bun run build
