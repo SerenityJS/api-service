@@ -1,6 +1,7 @@
 import { DiscordClient } from "./globals/clients/DiscordClient"
 import { ApplicationInstanceManager } from "./globals/managers/ApplicationInstanceManager"
 import { EnvironmentVariables } from "./globals/EnvironmentVariables"
+import { GitHubSyncService } from "./services/github"
 
 /**
  * @summary Main class.
@@ -28,6 +29,7 @@ class Main {
      */
     private static async init(): Promise<void> {
         DiscordClient.connect()
+        GitHubSyncService.start()
         ApplicationInstanceManager.instance.listen(EnvironmentVariables.APP_PORT, () => {
             console.log(`Server is running on port ${EnvironmentVariables.APP_PORT}.`)
         })

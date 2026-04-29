@@ -83,6 +83,18 @@ class EnvironmentVariables {
         if (value === undefined) throw new Error("CACHE_ENGINE_URL is not set.")
         return value
     }
+
+    /**
+     * @summary Get the GitHub token.
+     * @description Get the GitHub token used for authenticated GitHub API calls.
+     * @returns The GitHub token if provided.
+     */
+    public static get GITHUB_TOKEN(): string | undefined {
+        const value: string | undefined = process.env.GITHUB_TOKEN
+        if (value === undefined) return undefined
+        const trimmedValue: string = value.trim()
+        return trimmedValue.length === 0 ? undefined : trimmedValue
+    }
 }
 
 export { EnvironmentVariables }

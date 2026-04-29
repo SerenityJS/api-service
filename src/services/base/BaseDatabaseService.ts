@@ -22,13 +22,13 @@ abstract class BaseDatabaseService {
      * @description Default page size. Do not modify this value, it's only in case when you edit PAGE_SIZE.
      * @see `this.PAGE_SIZE` If you want to change the page size, you should edit this value.
      */
-    protected static readonly DEFAULT_PAGE_SIZE: number = 50
+    public static readonly DEFAULT_PAGE_SIZE: number = 50
 
     /**
      * @summary Page size.
      * @description A property used with pagination. It's set to the default page size by default.
      */
-    protected static readonly PAGE_SIZE: number = this.DEFAULT_PAGE_SIZE
+    public static readonly PAGE_SIZE: number = this.DEFAULT_PAGE_SIZE
 }
 
 export { BaseDatabaseService }

@@ -1,4 +1,4 @@
-import { count, eq } from "drizzle-orm"
+import { and, count, eq } from "drizzle-orm"
 import { DatabaseClient } from "../../../globals/clients/DatabaseClient"
 import { RedisClient } from "../../../globals/clients/RedisClient"
 import { BaseDatabaseService } from "../../base/BaseDatabaseService"
@@ -26,6 +26,8 @@ class PluginsService extends BaseDatabaseService {
      * @description Plugins count caching key.
      */
     private static readonly PLUGINS_COUNT_CACHING_KEY: string = "pluginsCount"
+    private static readonly ALL_PLUGINS_CACHING_KEY: string = "allPlugins"
+    private static readonly APPROVED_PLUGINS_CACHING_KEY: string = "approvedPlugins"
 
     /**
      * @summary Get the number of plugins.
@@ -66,6 +68,58 @@ class PluginsService extends BaseDatabaseService {
 
         await RedisClient.setValue(cachingKey, queriedValues)
         return queriedValues
+    }
+
+    /**
+     * @summary Get all plugins.
+     * @description Get all plugins from cache or the database.
+     * @returns All plugins.
+     */
+    public static async getAllPlugins(): Promise<IPlugin[]> {
+        const cachedValue: IPlugin[] | null = await RedisClient.getValue(this.ALL_PLUGINS_CACHING_KEY)
+        if (cachedValue !== null) return cachedValue
+
+        const queriedValues: IPlugin[] = await DatabaseClient.drizzleInstance.select().from(pluginsTable).execute()
+        await RedisClient.setValue(this.ALL_PLUGINS_CACHING_KEY, queriedValues)
+        return queriedValues
+    }
+
+    /**
+     * @summary Get approved plugins.
+     * @description Get approved plugins from cache or the database.
+     * @returns Approved plugins.
+     */
+    public static async getApprovedPlugins(): Promise<IPlugin[]> {
+        const cachedValue: IPlugin[] | null = await RedisClient.getValue(this.APPROVED_PLUGINS_CACHING_KEY)
+        if (cachedValue !== null) return cachedValue
+
+        const queriedValues: IPlugin[] = await DatabaseClient.drizzleInstance
+            .select()
+            .from(pluginsTable)
+            .where(eq(pluginsTable.approved, true))
+            .execute()
+
+        await RedisClient.setValue(this.APPROVED_PLUGINS_CACHING_KEY, queriedValues)
+        return queriedValues
+    }
+
+    /**
+     * @summary Get a plugin by owner and name.
+     * @description Get a plugin by owner and name from the database.
+     * @param owner The plugin owner.
+     * @param name The plugin name.
+     * @returns The plugin if found.
+     */
+    public static async getPluginByOwnerAndName(owner: string, name: string): Promise<IPlugin | null> {
+        const queriedValues: IPlugin[] = await DatabaseClient.drizzleInstance
+            .select()
+            .from(pluginsTable)
+            .where(and(eq(pluginsTable.owner, owner), eq(pluginsTable.name, name)))
+            .limit(1)
+            .execute()
+
+        if (queriedValues.length === 0) return null
+        return queriedValues[0]
     }
 
     /**
@@ -111,6 +165,8 @@ class PluginsService extends BaseDatabaseService {
 
             await RedisClient.deleteValues(
                 this.PLUGINS_COUNT_CACHING_KEY,
+                this.ALL_PLUGINS_CACHING_KEY,
+                this.APPROVED_PLUGINS_CACHING_KEY,
                 `pluginsByPage:*`,
                 `pluginById:${addedPlugin[0].id}`,
             )
@@ -136,7 +192,12 @@ class PluginsService extends BaseDatabaseService {
                 .returning()
                 .execute()
 
-            await RedisClient.deleteValues(`pluginsByPage:*`, `pluginById:${id}`)
+            await RedisClient.deleteValues(
+                this.ALL_PLUGINS_CACHING_KEY,
+                this.APPROVED_PLUGINS_CACHING_KEY,
+                `pluginsByPage:*`,
+                `pluginById:${id}`,
+            )
             return updatedPlugin[0]
         } catch {
             return null
@@ -146,6 +207,13 @@ class PluginsService extends BaseDatabaseService {
     public static async deletePlugin(id: number): Promise<boolean> {
         try {
             await DatabaseClient.drizzleInstance.delete(pluginsTable).where(eq(pluginsTable.id, id)).execute()
+            await RedisClient.deleteValues(
+                this.PLUGINS_COUNT_CACHING_KEY,
+                this.ALL_PLUGINS_CACHING_KEY,
+                this.APPROVED_PLUGINS_CACHING_KEY,
+                `pluginsByPage:*`,
+                `pluginById:${id}`,
+            )
             return true
         } catch {
             return false

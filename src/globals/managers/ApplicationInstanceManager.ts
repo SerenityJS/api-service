@@ -1,5 +1,6 @@
 import cors from "cors"
 import express from "express"
+import { pluginsRouter } from "../../routes/plugins"
 
 /**
  * @summary Manager for the application instance.
@@ -40,6 +41,7 @@ class ApplicationInstanceManager {
      */
     private static loadRoutes(): void {
         if (this.internalInstance === null) return
+        this.internalInstance.use("/v1/plugins", pluginsRouter)
     }
 }
 
